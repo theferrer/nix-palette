@@ -73,6 +73,23 @@ let
       fi
     '';
   };
+
+  # Every kitty window lands in tmux: the first detached session if there is
+  # one (so closing kitty and opening it again picks up where it left off),
+  # otherwise a new one. Already inside tmux -- or tmux gone -- it falls back
+  # to the plain login shell rather than nesting.
+  tmux = config.programs.tmux.package;
+  kitty-tmux = pkgs.writeShellScript "kitty-tmux" ''
+    if [ -n "''${TMUX:-}" ] || ! command -v ${tmux}/bin/tmux >/dev/null; then
+      exec "''${SHELL:-${pkgs.fish}/bin/fish}" -l
+    fi
+    detached=$(${tmux}/bin/tmux list-sessions -F '#{session_attached} #{session_name}' 2>/dev/null \
+      | ${pkgs.gawk}/bin/awk '$1 == 0 { print $2; exit }')
+    if [ -n "$detached" ]; then
+      exec ${tmux}/bin/tmux attach-session -t "$detached"
+    fi
+    exec ${tmux}/bin/tmux new-session
+  '';
 in
 {
   home.packages = [ clipboard-image-to ];
@@ -99,6 +116,14 @@ in
       open_url_with = "default";
       enable_audio_bell = false;
       window_padding_width = 12;
+
+      # kitty saves the window state on close and asks for it again on open, so
+      # one maximize under Hyprland/AeroSpace made every later window open
+      # maximized. The tiling WM owns the size; kitty has nothing to remember.
+      remember_window_size = false;
+    }
+    // lib.optionalAttrs config.programs.tmux.enable {
+      shell = "${kitty-tmux}";
     }
     // lib.optionalAttrs isDarwin {
       # The tiling WM owns the frame, as on Hyprland.

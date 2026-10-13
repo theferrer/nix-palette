@@ -4,6 +4,7 @@
     description = "Baseline CLI toolbox present on every machine.";
     software = [
       "git"
+      "openssh"
       "curl"
       "wget"
       "ripgrep"
