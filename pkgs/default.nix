@@ -1,12 +1,30 @@
-pkgs: {
-  aseprite-mcp = pkgs.callPackage ./aseprite-mcp { };
-  codex-imagegen = pkgs.callPackage ./codex-imagegen { };
-  game-art-init = pkgs.callPackage ./game-art-init { };
-  mcp-for-blender = pkgs.callPackage ./mcp-for-blender { };
-  pixel-plugin = pkgs.callPackage ./pixel-plugin { };
-  nosqlbooster4mongo = pkgs.callPackage ./nosqlbooster4mongo { };
-  sf-pro = pkgs.callPackage ./sf-pro { };
-  quickshell-fonts = pkgs.callPackage ./quickshell-fonts { };
-  screenrec = pkgs.callPackage ./screenrec { };
-  wl-ocr = pkgs.callPackage ./wl-ocr { };
-}
+# Palette derivations. callPackage sees nixpkgs plus this set, so an entry can
+# depend on another one here (the RE tools all build on ghidra-re) whether it
+# is reached through the overlay or through the catalog's plain nixpkgs.
+pkgs:
+let
+  callPackage = pkgs.lib.callPackageWith (pkgs // self);
+  self = {
+    aseprite-mcp = callPackage ./aseprite-mcp { };
+    codex-imagegen = callPackage ./codex-imagegen { };
+    dosbox-x-debug = callPackage ./dosbox-x-debug { };
+    game-art-init = callPackage ./game-art-init { };
+    ghidra-lx-loader = callPackage ./ghidra-lx-loader { };
+    ghidra-mcp = callPackage ./ghidra-mcp { };
+    ghidra-re = callPackage ./ghidra-re { };
+    ghidrecomp = callPackage ./ghidrecomp { };
+    pyghidra-mcp = callPackage ./pyghidra-mcp { };
+    r2mcp = callPackage ./r2mcp { };
+    re-init = callPackage ./re-init { };
+    rea = callPackage ./rea { };
+    reva-mcp = callPackage ./reva-mcp { };
+    mcp-for-blender = callPackage ./mcp-for-blender { };
+    pixel-plugin = callPackage ./pixel-plugin { };
+    nosqlbooster4mongo = callPackage ./nosqlbooster4mongo { };
+    sf-pro = callPackage ./sf-pro { };
+    quickshell-fonts = callPackage ./quickshell-fonts { };
+    screenrec = callPackage ./screenrec { };
+    wl-ocr = callPackage ./wl-ocr { };
+  };
+in
+self

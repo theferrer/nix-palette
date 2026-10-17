@@ -287,6 +287,35 @@
     ];
   };
 
+  # Opt-in: Ghidra plus a JVM per headless MCP server is heavy, and the MCP
+  # servers only load in projects set up with `re-init`. Add
+  # "reverse-engineering" to a host's wants.
+  reverse-engineering = {
+    description = "Reverse engineering: Ghidra with extensions, Rizin/radare2, DOS tooling and their MCP servers.";
+    software = [
+      "ghidra-re"
+      "rea"
+      "reva-mcp"
+      "pyghidra-mcp"
+      "ghidra-mcp"
+      "r2mcp"
+      "re-init"
+      "rizin"
+      "radare2"
+      "binutils"
+      "imhex"
+      "hexyl"
+      "binwalk"
+      "dosbox-x-debug"
+      "open-watcom-v2"
+      "imagemagick"
+      "sox"
+      "ffmpeg"
+      "nodejs"
+      "uv"
+    ];
+  };
+
   # Opt-in: most of it is heavy (ComfyUI builds a multi-GB venv on first run,
   # Aseprite compiles locally). Add "game-art" to a host's wants.
   game-art = {
