@@ -8,6 +8,7 @@ let
     aseprite-mcp = callPackage ./aseprite-mcp { };
     codex-imagegen = callPackage ./codex-imagegen { };
     dosbox-x-debug = callPackage ./dosbox-x-debug { };
+    epic-games-launcher = callPackage ./epic-games-launcher { };
     game-art-init = callPackage ./game-art-init { };
     ghidra-lx-loader = callPackage ./ghidra-lx-loader { };
     ghidra-mcp = callPackage ./ghidra-mcp { };

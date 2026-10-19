@@ -392,6 +392,7 @@
       "mangohud"
       "bottles"
       "heroic"
+      "epic-games-launcher"
       "gamemode"
       "gamescope"
       "protontricks"
