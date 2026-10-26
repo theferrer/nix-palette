@@ -204,9 +204,6 @@
     package = pkgs.kdePackages.polkit-kde-agent-1;
   };
 
-  appimage-run = {
-    package = pkgs.appimage-run;
-  };
   mission-center = {
     package = pkgs.mission-center;
   };
