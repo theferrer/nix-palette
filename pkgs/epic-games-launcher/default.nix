@@ -16,13 +16,13 @@
 }:
 let
   pname = "epic-games-launcher";
-  version = "0.136.1";
-  build = "${version}%2Bg832208c";
+  version = "0.137.0";
+  build = "${version}%2Bgee72a20";
 
   src = fetchurl {
     url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/${build}/Linux/EpicGamesLauncher-x86_64.AppImage?launcherfilename=EpicGamesLauncher-x86_64.AppImage";
     name = "EpicGamesLauncher-${version}-x86_64.AppImage";
-    hash = "sha256-uojeRgLTjtApDHfcdUdwi1hTpXTvWwEoKw6IWfEJqmA=";
+    hash = "sha256-sKJ2BK8FEena4bUV+bBC0bgB6j8x0WIpoP0ti9uKmN0=";
   };
 
   extracted = appimageTools.extractType2 { inherit pname version src; };
