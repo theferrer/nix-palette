@@ -16,10 +16,6 @@ let
       home-manager.nixosModules.home-manager
       {
         nixpkgs.config.allowUnfree = true;
-        # zotero wraps an end-of-life Firefox ESR in current nixpkgs; the
-        # hosts take zotero from a pinned nixpkgs until upstream moves it on,
-        # so here it only needs to evaluate.
-        nixpkgs.config.permittedInsecurePackages = [ "firefox-esr-140-bin-unwrapped-140.17.0esr" ];
         canvas = {
           machine = {
             primaryUser = "tester";

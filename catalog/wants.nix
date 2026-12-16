@@ -361,7 +361,6 @@
       "libreoffice"
       "onlyoffice"
       "xournalpp"
-      "zotero"
       "calibre"
       "foliate"
       "marktext"

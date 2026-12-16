@@ -42,9 +42,6 @@
   speedcrunch = {
     package = pkgs.speedcrunch;
   };
-  zotero = {
-    package = pkgs.zotero;
-  };
   rstudio = {
     package = pkgs.rstudio;
   };
