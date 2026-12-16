@@ -30,6 +30,12 @@ in
 appimageTools.wrapType2 {
   inherit pname version src;
 
+  # Proton runs inside this FHS env, and Wine's schannel and bcrypt load
+  # GnuTLS for TLS and ECDSA. Without it every HTTPS call from the game fails:
+  # Fortnite stops at "Connection to the Content Distribution Network failed!
+  # Curl Code: 35" and its anti-cheat check reports "unknown authority".
+  extraPkgs = pkgs: [ pkgs.gnutls ];
+
   # The bundled WebKitGTK leaves empty layers with NVIDIA's DMA-BUF path, and
   # on Wayland trips explicit sync instead; the same workaround Epic's Flatpak
   # packagers apply. A value the user already set wins.
