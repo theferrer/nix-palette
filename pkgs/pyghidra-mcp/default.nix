@@ -27,7 +27,8 @@ python3Packages.buildPythonApplication rec {
     click
     click-option-group
     ghidrecomp
-    mcp
+    # Upstream pins mcp<2; nixpkgs keeps the 1.x line as mcp_1.
+    mcp_1
     pyghidra
   ];
   nativeBuildInputs = [ makeWrapper ];
