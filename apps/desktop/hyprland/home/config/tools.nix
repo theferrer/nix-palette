@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 let
   switch-keyboard-layout = pkgs.writeShellScriptBin "switch-keyboard-layout" ''
     # Switch keyboard layout for all keyboards in Hyprland
@@ -19,6 +19,6 @@ in
   home.packages = [ switch-keyboard-layout ];
 
   wayland.windowManager.hyprland.settings.bind = [
-    "SUPER, K, exec, switch-keyboard-layout"
+    ((import ./lua.nix { inherit lib; }).bindExec "SUPER + K" "switch-keyboard-layout")
   ];
 }

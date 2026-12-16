@@ -1,11 +1,11 @@
 {
-  wayland.windowManager.hyprland.settings.group = {
+  wayland.windowManager.hyprland.settings.config.group = {
     insert_after_current = true;
 
     focus_removed_window = true;
 
     # Group border colours come from the matugen-generated
-    # ~/.config/hypr/dms/colors.conf sourced in theme.nix.
+    # ~/.config/hypr/dms/colors.lua required in theme.nix.
 
     groupbar = {
       gradients = false;

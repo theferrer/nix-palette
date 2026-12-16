@@ -44,36 +44,36 @@ let
 
       export HYPRLAND_INSTANCE_SIGNATURE="$HYPR_INSTANCE"
 
+      # hyprctl keyword went with hyprlang in 0.57; settings change through
+      # Lua now, the same hl.config and hl.animation calls as the config.
+      anim() {
+        echo "hl.animation({ leaf = \"$1\", enabled = true, speed = $2, bezier = \"$3\", style = \"$4\" })"
+      }
+
       if [ "$POWER_STATE" = "ac" ]; then
         echo "Switching to AC mode: Full effects"
-
-        hyprctl keyword decoration:blur:enabled true
-        hyprctl keyword decoration:blur:passes 3
-        hyprctl keyword decoration:blur:size 10
-
-        hyprctl keyword decoration:shadow:enabled true
-        hyprctl keyword decoration:shadow:range 20
-
-        hyprctl keyword decoration:dim_inactive true
-        hyprctl keyword decoration:dim_strength 0.1
-
-        hyprctl keyword animation "windowsIn, 1, 4, md2, popin 85%"
-        hyprctl keyword animation "windowsOut, 1, 4, smoothOut, popin 85%"
-        hyprctl keyword animation "windowsMove, 1, 4, softAcDecel, slide"
-        hyprctl keyword animation "workspaces, 1, 4, overshot, slide"
-
+        speed=4
+        popin="85%"
+        hyprctl eval "hl.config({ decoration = {
+          blur = { enabled = true, passes = 3, size = 10 },
+          shadow = { enabled = true, range = 20 },
+          dim_inactive = true, dim_strength = 0.1,
+        } })"
       else
         echo "Switching to Battery mode: Optimized for power saving"
-
-        hyprctl keyword decoration:blur:enabled false
-        hyprctl keyword decoration:shadow:enabled false
-        hyprctl keyword decoration:dim_inactive false
-
-        hyprctl keyword animation "windowsIn, 1, 2, md2, popin 90%"
-        hyprctl keyword animation "windowsOut, 1, 2, smoothOut, popin 90%"
-        hyprctl keyword animation "windowsMove, 1, 2, softAcDecel, slide"
-        hyprctl keyword animation "workspaces, 1, 2, overshot, slide"
+        speed=2
+        popin="90%"
+        hyprctl eval "hl.config({ decoration = {
+          blur = { enabled = false },
+          shadow = { enabled = false },
+          dim_inactive = false,
+        } })"
       fi
+
+      hyprctl eval "$(anim windowsIn "$speed" md2 "popin $popin")
+        $(anim windowsOut "$speed" smoothOut "popin $popin")
+        $(anim windowsMove "$speed" softAcDecel slide)
+        $(anim workspaces "$speed" overshot slide)"
 
       echo "Hyprland power mode updated successfully"
     '';
@@ -118,7 +118,7 @@ lib.mkIf isLaptop {
     };
   };
 
-  wayland.windowManager.hyprland.settings.exec-once = [
-    "${lib.getExe hyprland-power-mode}"
+  wayland.windowManager.hyprland.settings.on = [
+    ((import ./config/lua.nix { inherit lib; }).onStart [ (lib.getExe hyprland-power-mode) ])
   ];
 }

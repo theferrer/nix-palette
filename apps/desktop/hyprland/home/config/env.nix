@@ -44,23 +44,47 @@ let
 in
 {
   wayland.windowManager.hyprland.settings = {
-    env =
-
+    env = map (e: { _args = e; }) (
       lib.optionals nvidiaForDisplay [
-        "LIBVA_DRIVER_NAME,nvidia"
-        "__GLX_VENDOR_LIBRARY_NAME,nvidia"
-        "GBM_BACKEND,nvidia-drm"
-        "NVD_BACKEND,direct"
-        "VDPAU_DRIVER,nvidia"
+        [
+          "LIBVA_DRIVER_NAME"
+          "nvidia"
+        ]
+        [
+          "__GLX_VENDOR_LIBRARY_NAME"
+          "nvidia"
+        ]
+        [
+          "GBM_BACKEND"
+          "nvidia-drm"
+        ]
+        [
+          "NVD_BACKEND"
+          "direct"
+        ]
+        [
+          "VDPAU_DRIVER"
+          "nvidia"
+        ]
 
-        "PROTON_ENABLE_NGX_UPDATER,1"
-        "__VK_LAYER_NV_optimus,NVIDIA_only"
+        [
+          "PROTON_ENABLE_NGX_UPDATER"
+          "1"
+        ]
+        [
+          "__VK_LAYER_NV_optimus"
+          "NVIDIA_only"
+        ]
       ]
 
       ++ lib.optionals multiGpu [
-        "AQ_DRM_DEVICES,${drmDevices}"
-      ];
+        [
+          "AQ_DRM_DEVICES"
+          drmDevices
+        ]
+      ]
+    );
 
-    debug.disable_logs = true;
+    config.debug.disable_logs = true;
   };
 }

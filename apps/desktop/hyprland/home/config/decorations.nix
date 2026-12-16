@@ -1,5 +1,5 @@
 {
-  wayland.windowManager.hyprland.settings.decoration = {
+  wayland.windowManager.hyprland.settings.config.decoration = {
     rounding = 10;
 
     active_opacity = 1.0;

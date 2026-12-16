@@ -1,5 +1,5 @@
 {
-  wayland.windowManager.hyprland.settings.general = {
+  wayland.windowManager.hyprland.settings.config.general = {
     layout = "dwindle";
 
     gaps_in = 8;
@@ -8,7 +8,7 @@
     border_size = 2;
 
     # col.active_border / col.inactive_border are set by the matugen-generated
-    # ~/.config/hypr/dms/colors.conf sourced in theme.nix.
+    # ~/.config/hypr/dms/colors.lua required in theme.nix.
 
     allow_tearing = true;
   };

@@ -162,15 +162,20 @@ in
   testSmokeHyprlandContractReached = {
     expr =
       let
-        settings = hm.wayland.windowManager.hyprland.settings;
+        hypr = hm.wayland.windowManager.hyprland;
+        inherit (hypr) settings;
         m = lib.head cfg.canvas.hardware.monitors;
-        monitorPrefix = "${m.name},${m.resolution}@${toString m.refreshRate}";
+        # Bind dispatchers are inline Lua; the command sits in its expression.
+        bindLua = b: (lib.elemAt b._args 1).expr;
       in
       implies "hyprland" (
-        lib.any (line: lib.hasPrefix monitorPrefix line) settings.monitor
-        && lib.any (b: lib.hasInfix (exeFor "terminal") b) settings.bind
-        && lib.any (src: lib.hasSuffix "hypr/dms/colors.conf" src) settings.source
-        && settings.input.kb_layout == cfg.canvas.hardware.keyboard.layout
+        hypr.configType == "lua"
+        && lib.any (
+          mon: mon.output == m.name && mon.mode == "${m.resolution}@${toString m.refreshRate}"
+        ) settings.monitor
+        && lib.any (b: lib.hasInfix (exeFor "terminal") (bindLua b)) settings.bind
+        && lib.hasInfix ''require, "dms.colors"'' hypr.extraConfig
+        && settings.config.input.kb_layout == cfg.canvas.hardware.keyboard.layout
         && (cfg.canvas.machine.formFactor != "laptop" || hm.systemd.user.services ? hyprland-power-monitor)
       );
     expected = true;

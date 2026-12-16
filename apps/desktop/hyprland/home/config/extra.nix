@@ -6,63 +6,134 @@
 }:
 let
   conf = if osConfig != null then osConfig else config;
-  inherit (lib.strings) optionalString;
-  inherit (builtins)
-    concatStringsSep
-    genList
-    elemAt
-    length
-    ;
+  inherit (import ./lua.nix { inherit lib; }) bind;
 
   monitors = map (m: m.name) conf.canvas.hardware.monitors;
 
-  mapMonitorsToWs = concatStringsSep "\n" (
-    genList (x: ''
-      workspace = ${toString (x + 1)}, monitor:${
-        if (x + 1) <= 5 then
-          "${elemAt monitors 0} ${if (x + 1) == 1 then ", default:true" else ""}"
-        else
-          "${elemAt monitors 1}"
-      }
-    '') 10
-  );
+  # Workspaces 1-5 on the first monitor (1 its default), 6-10 on the second.
+  workspaceRules = builtins.genList (
+    x:
+    let
+      ws = x + 1;
+    in
+    {
+      workspace = toString ws;
+      monitor = builtins.elemAt monitors (if ws <= 5 then 0 else 1);
+    }
+    // lib.optionalAttrs (ws == 1) { default = true; }
+  ) 10;
+
+  repeatBinds = map (b: bind (lib.head b) (lib.last b) { repeating = true; });
 in
 {
-  wayland.windowManager.hyprland.extraConfig = ''
-    ${optionalString (length monitors >= 2) mapMonitorsToWs}
+  wayland.windowManager.hyprland = {
+    settings = {
+      workspace_rule = lib.optionals (builtins.length monitors >= 2) workspaceRules;
+
+      bind = [
+        (bind "SUPER + M" ''hl.dsp.submap("move")'' { })
+        (bind "SUPER + R" ''hl.dsp.submap("resize")'' { })
+      ];
+    };
 
     # █▀▄▀█ █▀█ █░█ █▀▀
     # █░▀░█ █▄█ ▀▄▀ ██▄
-    bind=SUPER, M, submap, move
-    submap=move
-
-      binde = , left, movewindow, l
-      binde = , right, movewindow, r
-      binde = , up, movewindow, u
-      binde = , down, movewindow, d
-      binde = , j, movewindow, l
-      binde = , l, movewindow, r
-      binde = , i, movewindow, u
-      binde = , k, movewindow, d
-
-      bind=,escape,submap,reset
-    submap=reset
+    submaps.move.settings.bind =
+      repeatBinds (
+        map
+          (k: [
+            (lib.head k)
+            ''hl.dsp.window.move({ direction = "${lib.last k}" })''
+          ])
+          [
+            [
+              "left"
+              "left"
+            ]
+            [
+              "right"
+              "right"
+            ]
+            [
+              "up"
+              "up"
+            ]
+            [
+              "down"
+              "down"
+            ]
+            [
+              "j"
+              "left"
+            ]
+            [
+              "l"
+              "right"
+            ]
+            [
+              "i"
+              "up"
+            ]
+            [
+              "k"
+              "down"
+            ]
+          ]
+      )
+      ++ [ (bind "escape" ''hl.dsp.submap("reset")'' { }) ];
 
     # █▀█ █▀▀ █▀ █ ▀█ █▀▀
     # █▀▄ ██▄ ▄█ █ █▄ ██▄
-    bind=SUPER, R, submap, resize
-    submap=resize
-
-      binde = , left, resizeactive, -20 0
-      binde = , right, resizeactive, 20 0
-      binde = , up, resizeactive, 0 -20
-      binde = , down, resizeactive, 0 20
-      binde = , h, resizeactive, -20 0
-      binde = , j, resizeactive, 20 0
-      binde = , i, resizeactive, 0 -20
-      binde = , k, resizeactive, 0 20
-
-      bind=,escape,submap,reset
-    submap=reset
-  '';
+    submaps.resize.settings.bind =
+      repeatBinds (
+        map
+          (k: [
+            (lib.head k)
+            "hl.dsp.window.resize({ x = ${lib.elemAt k 1}, y = ${lib.last k}, relative = true })"
+          ])
+          [
+            [
+              "left"
+              "-20"
+              "0"
+            ]
+            [
+              "right"
+              "20"
+              "0"
+            ]
+            [
+              "up"
+              "0"
+              "-20"
+            ]
+            [
+              "down"
+              "0"
+              "20"
+            ]
+            [
+              "h"
+              "-20"
+              "0"
+            ]
+            [
+              "j"
+              "20"
+              "0"
+            ]
+            [
+              "i"
+              "0"
+              "-20"
+            ]
+            [
+              "k"
+              "0"
+              "20"
+            ]
+          ]
+      )
+      ++ [ (bind "escape" ''hl.dsp.submap("reset")'' { }) ];
+  };
 }
