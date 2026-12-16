@@ -20,7 +20,10 @@ in
         "hyprctl setcursor ${pointer.name} ${toString pointer.size}"
       ]
       ++ [
-        "${pkgs.kdePackages.polkit-kde-agent-1}/libexec/polkit-kde-authentication-agent-1"
+        # The agent's dialog is QML; kvantum is a Qt Widgets style with no
+        # Quick Controls module, so under the session's QT_STYLE_OVERRIDE the
+        # dialog fails to load and every pkexec request is denied unseen.
+        "env -u QT_STYLE_OVERRIDE QT_QUICK_CONTROLS_STYLE=org.kde.desktop ${pkgs.kdePackages.polkit-kde-agent-1}/libexec/polkit-kde-authentication-agent-1"
         "nm-applet --indicator"
       ]
     ))
