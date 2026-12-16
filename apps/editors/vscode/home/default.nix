@@ -7,8 +7,6 @@
     mutableExtensionsDir = true;
     profiles.default.extensions = with pkgs.vscode-extensions; [
 
-      github.copilot
-      github.copilot-chat
       github.vscode-pull-request-github
       github.vscode-github-actions
       eamodio.gitlens
@@ -36,7 +34,7 @@
 
       shd101wyy.markdown-preview-enhanced
       unifiedjs.vscode-mdx
-      valentjn.vscode-ltex
+      ltex-plus.vscode-ltex-plus
     ];
   };
 }
