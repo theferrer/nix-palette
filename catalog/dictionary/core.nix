@@ -56,7 +56,7 @@
   };
 
   thunar = {
-    package = pkgs.xfce.thunar;
+    package = pkgs.thunar;
     provides = [ "file-manager" ];
   };
 

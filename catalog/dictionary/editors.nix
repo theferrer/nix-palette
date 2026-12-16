@@ -4,22 +4,22 @@
     package = pkgs.zed-editor;
   };
   phpstorm = {
-    package = pkgs.jetbrains.phpstorm;
+    package = pkgs.phpstorm;
   };
   clion = {
-    package = pkgs.jetbrains.clion;
+    package = pkgs.clion;
   };
   goland = {
-    package = pkgs.jetbrains.goland;
+    package = pkgs.goland;
   };
   datagrip = {
-    package = pkgs.jetbrains.datagrip;
+    package = pkgs.datagrip;
   };
   rider = {
-    package = pkgs.jetbrains.rider;
+    package = pkgs.rider;
   };
   rust-rover = {
-    package = pkgs.jetbrains.rust-rover;
+    package = pkgs.rust-rover;
   };
   # Catalog key stays `antigravity` (wants.nix references it); upstream renamed
   # the derivation to antigravity-ide and the old name is now a warning alias.

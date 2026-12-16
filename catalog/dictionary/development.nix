@@ -98,7 +98,7 @@
     package = pkgs.gitui;
   };
   jetbrains = {
-    package = pkgs.jetbrains.idea;
+    package = pkgs.intellij-idea;
   };
   sublime = {
     package = pkgs.sublime4;
@@ -107,10 +107,10 @@
     package = pkgs.code-cursor;
   };
   webstorm = {
-    package = pkgs.jetbrains.webstorm;
+    package = pkgs.webstorm;
   };
   rustrover = {
-    package = pkgs.jetbrains.rust-rover;
+    package = pkgs.rust-rover;
   };
   simplescreenrecorder = {
     package = pkgs.simplescreenrecorder;
