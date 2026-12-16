@@ -27,8 +27,10 @@ python3Packages.buildPythonApplication {
   };
 
   build-system = [ python3Packages.setuptools ];
+  # Upstream pins mcp<2 (still so in 2.6.7); nixpkgs keeps the 1.x line as
+  # mcp_1 since its default moved to 2.
   dependencies = with python3Packages; [
-    mcp
+    mcp_1
     httpx
   ];
   nativeBuildInputs = [ makeWrapper ];
