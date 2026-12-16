@@ -4,9 +4,9 @@
 # fetches itself. Heroic stays the way to play the Epic library until this
 # leaves preview.
 #
-# Pinned to Epic's versioned build URL, which keeps being served after newer
-# builds come out. To update, read the version the official endpoint redirects
-# to:
+# Pinned to Epic's versioned build URL. Old builds do get pulled (0.98.1 went
+# 403 within two months), so a failed fetch here means bump, not mirror. To
+# update, read the version the official endpoint redirects to:
 #   curl -sIL -o /dev/null -w '%{url_effective}\n' \
 #     https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncher-x86_64.AppImage
 {
@@ -16,13 +16,13 @@
 }:
 let
   pname = "epic-games-launcher";
-  version = "0.98.1";
-  build = "${version}%2Bgd6c4f03";
+  version = "0.136.1";
+  build = "${version}%2Bg832208c";
 
   src = fetchurl {
     url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/${build}/Linux/EpicGamesLauncher-x86_64.AppImage?launcherfilename=EpicGamesLauncher-x86_64.AppImage";
     name = "EpicGamesLauncher-${version}-x86_64.AppImage";
-    hash = "sha256-NV1DNkNd3gc4ijspaUbttQHx8fWeePwVAAPsyzDsaKo=";
+    hash = "sha256-uojeRgLTjtApDHfcdUdwi1hTpXTvWwEoKw6IWfEJqmA=";
   };
 
   extracted = appimageTools.extractType2 { inherit pname version src; };
