@@ -228,7 +228,6 @@
       "micro"
       "goland"
       "phpstorm"
-      "clion"
       "datagrip"
       "webstorm"
       "rustrover"
